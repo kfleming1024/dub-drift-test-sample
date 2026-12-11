@@ -179,7 +179,7 @@ export function InviteTeammatesForm({
         </div>
         <Button
           loading={isSubmitting || isSubmitSuccessful}
-          text={`Send ${pluralize("invite", fields.length)}`}
+          text={`Send ${pluralize("invitation", fields.length)}`}
         />
       </form>
     </>
