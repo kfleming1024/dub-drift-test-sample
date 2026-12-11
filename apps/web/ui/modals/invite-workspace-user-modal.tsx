@@ -24,7 +24,7 @@ function InviteWorkspaceUserModal({
       className="max-h-[95dvh]"
     >
       <div className="space-y-2 border-b border-neutral-200 px-4 py-4 sm:px-6">
-        <h3 className="text-lg font-medium">Invite Teammates</h3>
+        <h3 className="text-lg font-medium">Invite your team</h3>
         <p className="text-sm text-neutral-500">
           Invite teammates with{" "}
           <a
@@ -34,7 +34,7 @@ function InviteWorkspaceUserModal({
           >
             different roles and permissions
           </a>
-          . Invitations will be valid for 14 days.
+          . Invitations will be valid for 7 days.
         </p>
       </div>
       <InviteTeammatesForm
