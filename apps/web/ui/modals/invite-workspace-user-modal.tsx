@@ -34,7 +34,7 @@ function InviteWorkspaceUserModal({
           >
             different roles and permissions
           </a>
-          . Invitations will be valid for 3 days.
+          . Invitations will be valid for 10 days.
         </p>
       </div>
       <InviteTeammatesForm
