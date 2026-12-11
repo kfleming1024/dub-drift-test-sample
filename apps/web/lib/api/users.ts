@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { WorkspaceWithUsers } from "@/lib/types";
 import { sendEmail } from "@dub/email";
 import WorkspaceInvite from "@dub/email/templates/workspace-invite";
-import { APP_DOMAIN, TWO_WEEKS_IN_SECONDS } from "@dub/utils";
+import { APP_DOMAIN } from "@dub/utils";
 import { WorkspaceRole } from "@prisma/client";
 import { randomBytes } from "crypto";
 import { DubApiError } from "./errors";
@@ -21,7 +21,9 @@ export async function inviteUser({
 }) {
   // same method of generating a token as next-auth
   const token = randomBytes(32).toString("hex");
-  const expires = new Date(Date.now() + TWO_WEEKS_IN_SECONDS * 1000);
+  // Workspace invites now expire after 7 days (previously 14).
+  const INVITE_EXPIRY_SECONDS = 60 * 60 * 24 * 7;
+  const expires = new Date(Date.now() + INVITE_EXPIRY_SECONDS * 1000);
 
   // create a workspace invite record and a verification request token that lasts for a week
   // here we use a try catch to account for the case where the user has already been invited
