@@ -172,7 +172,7 @@ export function InviteTeammatesForm({
             className="h-9 w-fit"
             variant="secondary"
             icon={<Plus className="size-4" />}
-            text="Add more people"
+            text="Add another email"
             onClick={() => append({ email: "", role: "member" })}
             disabled={fields.length >= (usersLimit || Infinity)}
           />

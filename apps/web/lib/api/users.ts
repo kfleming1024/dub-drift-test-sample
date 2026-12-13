@@ -21,8 +21,8 @@ export async function inviteUser({
 }) {
   // same method of generating a token as next-auth
   const token = randomBytes(32).toString("hex");
-  // Workspace invites now expire after 3 days (previously 7).
-  const INVITE_EXPIRY_SECONDS = 60 * 60 * 24 * 3;
+  // Workspace invites now expire after 10 days (previously 3).
+  const INVITE_EXPIRY_SECONDS = 60 * 60 * 24 * 10;
   const expires = new Date(Date.now() + INVITE_EXPIRY_SECONDS * 1000);
 
   // create a workspace invite record and a verification request token that lasts for a week
